@@ -1,9 +1,16 @@
 import router from '@adonisjs/core/services/router'
 import firebaseAuth from '#middleware/firebaseAuth' // keep if you already have it
+import AuthController from '#controllers/authController'
 
 // Root + health
 router.get('/', async () => ({ ok: true, name: 'Todos API', docs: '/api/v1', health: '/health' }))
 router.get('/health', async () => ({ ok: true }))
+
+// router.post('/auth/login', [AuthController, 'login'])
+router.group(() => {
+  router.post('/login', [AuthController, 'login'])
+  router.post('/register', [AuthController, 'register'])
+}).prefix('/api/v1/auth')
 
 // Protected API
 router

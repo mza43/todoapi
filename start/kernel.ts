@@ -25,13 +25,14 @@ server.use([
   () => import('#middleware/container_bindings_middleware'),
   () => import('#middleware/force_json_response_middleware'),
   () => import('@adonisjs/cors/cors_middleware'),
+    () => import('@adonisjs/core/bodyparser_middleware'), // 👈 add here
+
 ])
 
 /**
  * The router middleware stack runs middleware on all the HTTP
  * requests with a registered route.
  */
-router.use([() => import('@adonisjs/core/bodyparser_middleware')])
 
 /**
  * No named middleware registration here. We use route-level .use(firebaseAuth).

@@ -1,3 +1,4 @@
+// app/models/user.ts
 import { BaseModel, column, hasMany } from '@adonisjs/lucid/orm'
 import type { HasMany } from '@adonisjs/lucid/types/relations'
 import Category from './category.js'
@@ -7,7 +8,7 @@ export default class User extends BaseModel {
   @column({ isPrimary: true })
   declare id: number
 
-  @column()
+  @column({ columnName: 'firebase_uid' })   // 👈 map to DB column
   declare firebaseUid: string
 
   @column()

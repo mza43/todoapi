@@ -12,7 +12,7 @@ export function getFirebaseAdmin() {
       throw new Error('Missing Firebase Admin credentials')
     }
 
-    // Render/other envs often store \n as literal
+    // Convert escaped \n into real newlines (critical on Windows/.env)
     privateKey = privateKey.replace(/\\n/g, '\n')
 
     admin.initializeApp({
@@ -22,7 +22,9 @@ export function getFirebaseAdmin() {
         privateKey,
       }),
     })
+
     initialized = true
   }
+
   return admin
 }

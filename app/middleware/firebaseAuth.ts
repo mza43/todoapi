@@ -1,6 +1,5 @@
-// app/middleware/firebaseAuth.ts
 import type { HttpContext } from '@adonisjs/core/http'
-import { getFirebaseAdmin } from '../services/firebase_service.js'
+import { getFirebaseAdmin } from '#services/firebase_service'
 import User from '#models/user'
 
 export default async function firebaseAuth(ctx: HttpContext, next: () => Promise<void>) {
@@ -22,12 +21,15 @@ export default async function firebaseAuth(ctx: HttpContext, next: () => Promise
     let user = await User.findBy('firebaseUid', firebaseUid)
     if (!user) {
       user = await User.create({ firebaseUid, email, name })
-    } else if (user.email !== email || user.name !== name) {
-      user.email = email
-      user.name = name
-      await user.save()
+    } else {
+      if (user.email !== email || user.name !== name) {
+        user.email = email
+        user.name = name
+        await user.save()
+      }
     }
 
+    // stash on ctx (untyped – we’ll optionally add typings in step 5)
     ;(ctx as any).authUser = user
     ;(ctx as any).authUserId = user.id
 
